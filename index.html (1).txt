@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crochê Nordestino</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --terracota: #C65D3B;
+            --terracota-escuro: #8C3B2A;
+            --bege: #F5E6D3;
+            --areia: #E8D5B7;
+            --marrom: #4A2C2A;
+            --branco: #FFF9F2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bege);
+            color: var(--marrom);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--terracota), var(--terracota-escuro));
+            color: white;
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo personalizada */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        /* Carrinho */
+        .cart {
+            position: relative;
+            cursor: pointer;
+            font-size: 20px;
+            margin-left: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--areia);
+            color: var(--marrom);
+            border-radius: 50%;
+            padding: 3px 7px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Hero */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+                        url('https://images.unsplash.com/photo-1520975867597-0af37a22e31e?auto=format&fit=crop&w=1400&q=80')
+                        center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+        }
+
+        .btn {
+            background-color: var(--terracota);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        section {
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .price {
+            color: var(--terracota);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* Botão WhatsApp */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            font-size: 28px;
+            padding: 15px;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background-color: var(--marrom);
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">🧶 Crochê Nordestino</div>
+        <div>
+            <nav style="display:inline;">
+                <a href="#">Início</a>
+                <a href="#">Coleção</a>
+                <a href="#">Sobre</a>
+                <a href="#">Contato</a>
+            </nav>
+            <span class="cart" onclick="openCart()">🛒
+                <span class="cart-count" id="cart-count">0</span>
+            </span>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Elegância Artesanal</h1>
+        <p>Roupas femininas de crochê que unem luxo e tradição.</p>
+    </div>
+</section>
+
+<section>
+    <h2>Coleção Exclusiva</h2>
+    <div class="products">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=800&q=80">
+            <div class="product-info">
+                <h3>Vestido Elegance</h3>
+                <p class="price">R$ 689,00</p>
+                <button class="btn" onclick="addToCart('Vestido Elegance', 689)">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Crochê Nordestino. Todos os direitos reservados.</p>
+</footer>
+
+<!-- Botão WhatsApp -->
+<a class="whatsapp-button" 
+   href="https://wa.me/5500000000000" 
+   target="_blank">💬</a>
+
+<script>
+    let cart = [];
+
+    function addToCart(product, price) {
+        cart.push({product, price});
+        document.getElementById('cart-count').innerText = cart.length;
+        alert(product + " adicionado ao carrinho!");
+    }
+
+    function openCart() {
+        let message = "Olá! Gostaria de comprar:\n";
+        let total = 0;
+
+        cart.forEach(item => {
+            message += `- ${item.product} (R$ ${item.price})\n`;
+            total += item.price;
+        });
+
+        message += `Total: R$ ${total}`;
+
+        if (cart.length > 0) {
+            window.open(`https://wa.me/5500000000000?text=${encodeURIComponent(message)}`, '_blank');
+        } else {
+            alert("Seu carrinho está vazio!");
+        }
+    }
+</script>
+
+</body>
+</html>
